@@ -14,7 +14,7 @@ async function getStore(): Promise<Store | null> {
       defaults: {},
       autoSave: false,
     }).catch((err) => {
-      console.warn("Dil ayarları deposu başlatılamadı:", err);
+      console.warn("Uygulama ayarları deposu başlatılamadı:", err);
       return null;
     });
   }
@@ -43,30 +43,45 @@ async function syncTrayLabels(lang: AppLanguage) {
   }
 }
 
-async function persist(lang: AppLanguage, hasSelectedLanguage: boolean) {
+async function syncCloseToTray(enabled: boolean) {
+  try {
+    await invoke("set_close_to_tray", { enabled });
+  } catch {
+    // Gracefully ignore in plain browser preview
+  }
+}
+
+async function persist(
+  lang: AppLanguage,
+  hasSelectedLanguage: boolean,
+  closeToTray: boolean,
+) {
   const store = await getStore();
   if (!store) return;
   try {
-    await store.set(STORE_KEY, { language: lang, hasSelectedLanguage });
+    await store.set(STORE_KEY, { language: lang, hasSelectedLanguage, closeToTray });
     await store.save();
   } catch (err) {
-    console.error("Dil tercihi kaydedilemedi:", err);
+    console.error("Uygulama ayarları kaydedilemedi:", err);
   }
 }
 
 interface LanguageState {
   language: AppLanguage;
   hasSelectedLanguage: boolean;
+  closeToTray: boolean;
   isHydrated: boolean;
 
   loadLanguage: () => Promise<void>;
   setLanguage: (lang: AppLanguage, markSelected?: boolean) => void;
+  setCloseToTray: (enabled: boolean) => void;
   completeOnboarding: (lang: AppLanguage) => void;
 }
 
 export const useLanguageStore = create<LanguageState>((set, get) => ({
   language: "tr",
   hasSelectedLanguage: false,
+  closeToTray: true,
   isHydrated: false,
 
   loadLanguage: async () => {
@@ -83,40 +98,55 @@ export const useLanguageStore = create<LanguageState>((set, get) => ({
       const saved = await store.get<{
         language?: unknown;
         hasSelectedLanguage?: unknown;
+        closeToTray?: unknown;
       }>(STORE_KEY);
 
       const lang: AppLanguage = isValidLanguage(saved?.language) ? saved.language : "tr";
       const hasSelected = saved?.hasSelectedLanguage === true;
+      const closeToTray = typeof saved?.closeToTray === "boolean" ? saved.closeToTray : true;
 
       applyDocumentDirection(lang);
       void syncTrayLabels(lang);
+      void syncCloseToTray(closeToTray);
       set({
         language: lang,
         hasSelectedLanguage: hasSelected,
+        closeToTray,
         isHydrated: true,
       });
     } catch (err) {
-      console.error("Dil tercihi okunamadı:", err);
+      console.error("Uygulama ayarları okunamadı:", err);
       applyDocumentDirection("tr");
       set({ isHydrated: true });
     }
   },
 
   setLanguage: (lang: AppLanguage, markSelected = true) => {
+    const state = get();
+    const nextSelected = markSelected ? true : state.hasSelectedLanguage;
     applyDocumentDirection(lang);
     void syncTrayLabels(lang);
     set({
       language: lang,
-      hasSelectedLanguage: markSelected ? true : get().hasSelectedLanguage,
+      hasSelectedLanguage: nextSelected,
     });
-    void persist(lang, markSelected ? true : get().hasSelectedLanguage);
+    void persist(lang, nextSelected, state.closeToTray);
+  },
+
+  setCloseToTray: (enabled: boolean) => {
+    const state = get();
+    void syncCloseToTray(enabled);
+    set({ closeToTray: enabled });
+    void persist(state.language, state.hasSelectedLanguage, enabled);
   },
 
   completeOnboarding: (lang: AppLanguage) => {
+    const state = get();
     applyDocumentDirection(lang);
     void syncTrayLabels(lang);
+    void syncCloseToTray(state.closeToTray);
     set({ language: lang, hasSelectedLanguage: true });
-    void persist(lang, true);
+    void persist(lang, true, state.closeToTray);
   },
 }));
 

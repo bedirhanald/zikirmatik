@@ -1,7 +1,7 @@
 {
   "name": "zikirmatik",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Windows için Tauri v2 tabanlı modern, hafif ve açık kaynaklı Zikirmatik masaüstü uygulaması",
   "type": "module",
   "scripts": {

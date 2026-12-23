@@ -74,6 +74,10 @@ export interface Translations {
   hotkeyActive: string;
   hotkeyPreparing: string;
   hotkeyError: string;
+  runInBackgroundTitle: string;
+  runInBackgroundDesc: string;
+  runInBackgroundOffNote: string;
+  trayTipClosedExit: string;
   dailyTotalTitle: string;
   dailyTotalCount: (count: number) => string;
   resetBtn: string;
@@ -239,6 +243,10 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
     hotkeyActive: "Kısayol aktif ve dinleniyor",
     hotkeyPreparing: "Kısayol hazırlanıyor...",
     hotkeyError: "Kısayol kaydedilemedi (başka bir uygulama kullanıyor olabilir).",
+    runInBackgroundTitle: "Arka Planda Çalış",
+    runInBackgroundDesc: "Kapatıldığında sistem tepsisinde açık kal",
+    runInBackgroundOffNote: "Kapalıyken pencereyi kapattığınızda ezan bildirimleri ve global kısayol durur.",
+    trayTipClosedExit: "Pencere kapatıldığında uygulama tamamen sonlandırılır.",
     dailyTotalTitle: "Günlük Toplam",
     dailyTotalCount: (n) => `Bugün çekilen: ${n}`,
     resetBtn: "Sıfırla",
@@ -398,6 +406,10 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
     hotkeyActive: "Shortcut active and listening",
     hotkeyPreparing: "Registering shortcut...",
     hotkeyError: "Could not register shortcut (may be in use by another app).",
+    runInBackgroundTitle: "Run in Background",
+    runInBackgroundDesc: "Keep running in system tray when closed",
+    runInBackgroundOffNote: "When off, prayer alerts and global shortcut stop after closing the window.",
+    trayTipClosedExit: "Closing the window exits the app completely.",
     dailyTotalTitle: "Daily Total",
     dailyTotalCount: (n) => `Counted today: ${n}`,
     resetBtn: "Reset",
@@ -557,6 +569,10 @@ export const TRANSLATIONS: Record<AppLanguage, Translations> = {
     hotkeyActive: "الاختصار نشط وجاهز",
     hotkeyPreparing: "جاري تجهيز الاختصار...",
     hotkeyError: "تعذّر تسجيل الاختصار (قد يكون مستخدماً بتطبيق آخر).",
+    runInBackgroundTitle: "العمل في الخلفية",
+    runInBackgroundDesc: "البقاء في شريط النظام عند الإغلاق",
+    runInBackgroundOffNote: "عند الإيقاف تتوقف تنبيهات الصلاة والاختصار العام بعد إغلاق النافذة.",
+    trayTipClosedExit: "عند إغلاق النافذة يتم إغلاق التطبيق بالكامل.",
     dailyTotalTitle: "إجمالي اليوم",
     dailyTotalCount: (n) => `مجموع اليوم: ${n}`,
     resetBtn: "تصفير",

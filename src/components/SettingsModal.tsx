@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Bell, Globe, Keyboard, RotateCcw, Volume2, X } from "lucide-react";
+import { Bell, Globe, Keyboard, Layers, RotateCcw, Volume2, X } from "lucide-react";
 import { DEFAULT_HOTKEY_LABEL } from "../types/dhikr";
 import { LANGUAGE_OPTIONS } from "../i18n/translations";
 import { useLanguageStore, useT } from "../store/useLanguageStore";
@@ -64,6 +64,8 @@ export function SettingsModal({
   const [confirmDailyReset, setConfirmDailyReset] = useState(false);
   const language = useLanguageStore((s) => s.language);
   const setLanguage = useLanguageStore((s) => s.setLanguage);
+  const closeToTray = useLanguageStore((s) => s.closeToTray);
+  const setCloseToTray = useLanguageStore((s) => s.setCloseToTray);
   const t = useT();
 
   if (!open) return null;
@@ -205,6 +207,34 @@ export function SettingsModal({
             )}
           </div>
 
+          {/* Run in background / close to tray */}
+          <div className="rounded-xl border border-zinc-800/80 bg-zinc-900/50 px-3 py-2.5">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-zinc-800 text-emerald-400">
+                  <Layers className="h-4 w-4" />
+                </div>
+                <div>
+                  <div className="text-xs font-medium text-zinc-100">
+                    {t.runInBackgroundTitle}
+                  </div>
+                  <div className="text-[11px] text-zinc-500">{t.runInBackgroundDesc}</div>
+                </div>
+              </div>
+              <ToggleSwitch
+                checked={closeToTray}
+                onChange={setCloseToTray}
+                label={t.runInBackgroundTitle}
+              />
+            </div>
+
+            {!closeToTray && (
+              <p className="mt-2 text-[10px] leading-relaxed text-amber-300/85">
+                {t.runInBackgroundOffNote}
+              </p>
+            )}
+          </div>
+
           {/* Daily counter reset */}
           <div className="flex items-center justify-between gap-3 rounded-xl border border-zinc-800/80 bg-zinc-900/50 px-3 py-2.5">
             <div>
@@ -238,8 +268,14 @@ export function SettingsModal({
 
           {/* Tray tip */}
           <p className="px-1 text-center text-[11px] leading-relaxed text-zinc-500">
-            {t.trayTipPrefix} <span className="text-zinc-300">{t.trayTipQuit}</span>{" "}
-            {t.trayTipSuffix}
+            {closeToTray ? (
+              <>
+                {t.trayTipPrefix} <span className="text-zinc-300">{t.trayTipQuit}</span>{" "}
+                {t.trayTipSuffix}
+              </>
+            ) : (
+              t.trayTipClosedExit
+            )}
           </p>
         </div>
       </div>

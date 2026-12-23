@@ -28,7 +28,7 @@ En güncel sürümü kurulum yapmadan indirip doğrudan çift tıklayarak çalı
   - Türkiye'nin **81 ili** için Diyanet hesaplama yöntemi (`method=13`, AlAdhan API) ile günlük vakitler ve çevrimdışı önbellek (`prayer-data.json`).
   - Vakit girdiğinde Windows yerel bildirimi (`@tauri-apps/plugin-notification`), isteğe bağlı **vakit öncesi hatırlatma** (5 / 10 / 15 / 30 dk kala) ve dakika düzeltme (±15 dk).
   - İsteğe bağlı uyarı türü: **Yalnızca Bildirim**, **Kısa Ton** veya **Ezan Sesi** (dahili CC0 `ezan.ogg` veya kullanıcının yüklediği özel MP3/WAV/OGG dosyası).
-- **Windows Sistem Tepsisi (`tray.rs`):** Sol tıkla pencereyi öne getirir; sağ tık menüsünde **Göster / Gizle** ve **Çıkış** yer alır. `X` butonuna basıldığında uygulama tamamen kapanmak yerine sistem tepsisine gizlenir.
+- **Windows Sistem Tepsisi (`tray.rs`):** Sol tıkla pencereyi öne getirir; sağ tık menüsünde **Göster / Gizle** ve **Çıkış** yer alır. **Ayarlar → Arka Planda Çalış** seçeneğiyle `X` butonuna basıldığında sistem tepsisine küçülme veya uygulamayı tamamen kapatma arasında seçim yapılabilir.
 
 ## Geliştirme ve Derleme
 

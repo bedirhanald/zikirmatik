@@ -1,6 +1,6 @@
 [package]
 name = "zikirmatik"
-version = "1.0.0"
+version = "1.0.1"
 description = "Windows için modern, hafif ve açık kaynaklı Zikirmatik masaüstü uygulaması"
 authors = ["Zikirmatik"]
 edition = "2021"
