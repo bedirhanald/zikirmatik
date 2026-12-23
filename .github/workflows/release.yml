@@ -1,0 +1,67 @@
+name: Release Windows Portable
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Setup Rust stable (MSVC)
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust dependencies
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: "./src-tauri -> target"
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build single-file portable executable
+        run: npm run tauri build -- --no-bundle
+
+      - name: Package portable ZIP
+        id: package
+        shell: pwsh
+        run: |
+          $tag = if ("${{ github.ref_name }}" -match "^v") { "${{ github.ref_name }}" } else { "v1.0.0" }
+          $outDir = "release-out"
+          New-Item -ItemType Directory -Force -Path $outDir | Out-Null
+          Copy-Item "src-tauri/target/release/zikirmatik.exe" "$outDir/zikirmatik.exe" -Force
+          $zipName = "Zikirmatik-$tag-Windows-Portable.zip"
+          Compress-Archive -Path "$outDir/zikirmatik.exe" -DestinationPath "$outDir/$zipName" -CompressionLevel Optimal
+          "zip_path=$outDir/$zipName" >> $env:GITHUB_OUTPUT
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Zikirmatik-Windows-Portable
+          path: |
+            release-out/zikirmatik.exe
+            ${{ steps.package.outputs.zip_path }}
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release-out/zikirmatik.exe
+            ${{ steps.package.outputs.zip_path }}
