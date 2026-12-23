@@ -2,6 +2,15 @@
 
 Windows için **Tauri v2**, **React**, **TypeScript**, **Tailwind CSS** ve **Zustand** ile geliştirilmiş hafif, modern ve açık kaynaklı masaüstü zikirmatik uygulaması.
 
+## İndir (Windows — Kurulumsuz)
+
+En güncel sürümü kurulum yapmadan indirip doğrudan çift tıklayarak çalıştırabilirsiniz:
+
+- **[`zikirmatik.exe` Doğrudan İndir (Tek Dosya Portable)](https://github.com/bedirhanald/zikirmatik/releases/latest/download/zikirmatik.exe)**
+- **[Tüm Sürümler ve ZIP Paketleri (Releases)](https://github.com/bedirhanald/zikirmatik/releases/latest)**
+
+> Windows SmartScreen *"Windows bilgisayarınızı korudu"* uyarısı gösterirse **Ek bilgi → Yine de çalıştır** seçeneğiyle açabilirsiniz.
+
 ## Özellikler
 
 - **Windows 11 Estetiğinde Koyu Tema:** Slate/zinc tonları ve zümrüt yeşili vurgulu sade arayüz.
